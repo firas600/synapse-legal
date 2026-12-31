@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — SYNAPSE</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f9f9f9; --surface: #ffffff; --ink: #1a1b1f; --muted: #5a5d66; --accent: #7c6200; --border: #e3dfd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111315; --surface: #181a1f; --ink: #f3f1ea; --muted: #a6a9b2; --accent: #d4af37; --border: #2c2f36; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+    nav { font-size: 13px; margin-bottom: 24px; }
+    nav a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+    a { color: var(--accent); }
+    footer { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./data-deletion.html">Data Deletion</a>
+    </nav>
+    <h1>Support &amp; FAQ</h1>
+    <p class="meta">App: SYNAPSE (<code>com.synapse.app</code>) · Operator: Firas Mahfoudh · Contact: <a href="mailto:firasmahfoudh600@gmail.com">firasmahfoudh600@gmail.com</a></p>
+
+    <div class="card">
+      <strong>Direct Support</strong>
+      <p style="margin:6px 0 0;">Email <a href="mailto:firasmahfoudh600@gmail.com">firasmahfoudh600@gmail.com</a> with your device model, OS version, app version (shown in Profile), and a short description of the issue. Please do not include your passphrase or private backup file.</p>
+    </div>
+
+    <h2>I forgot my unlock passphrase. Can you reset it remotely?</h2>
+    <p>No. SYNAPSE is offline-first with no server account. On the lock screen, tap <strong>Forgot passphrase?</strong> (or <strong>Reset device account</strong> for biometric-only accounts) to erase local data and start over. If you saved a manual encrypted backup via <strong>Profile → Encrypted Backup &amp; Restore</strong>, you can restore it afterward using your backup passphrase.</p>
+
+    <h2>Why is speaking marked “Not graded”?</h2>
+    <p>Speaking drills use self-report unless you grant microphone permission and optionally download an on-device <code>whisper.cpp</code> model. Even when enabled, on-device speech recognition checks word match only — it does not grade clinical pronunciation, Mandarin tones, or Japanese pitch accent.</p>
+
+    <h2>Do I hear robotic voice audio?</h2>
+    <p>Text-to-speech currently uses your phone’s built-in OS speech voices so the app stays small and works offline. Adding a higher-quality Korean, German, Japanese, or Mandarin voice in your phone’s system TTS settings can improve playback.</p>
+
+    <h2>Are Guardian Exams official certificates?</h2>
+    <p>No. Guardian Exams and badges (Copper I – Diamond V) are internal study checkpoints only and are not accredited CEFR, TOPIK, Goethe-Zertifikat, JLPT, or HSK certificates.</p>
+
+    <h2>Are my definitions and example sentences translated?</h2>
+    <p>Interface menus support English, French, and Arabic (RTL). Vocabulary definitions and example sentences remain in English in v0.9.</p>
+
+    <h2>How do I move progress to a new phone?</h2>
+    <p>Open <strong>Profile → Encrypted Backup &amp; Restore</strong>, set a backup passphrase (8–128 characters), export the encrypted text through your OS share sheet, then import it on the new phone with the same backup passphrase.</p>
+
+    <footer>
+      Effective Date: 2027-01-25 · No cookies, scripts, analytics, or external fonts are used on this page.
+    </footer>
+  </main>
+</body>
+</html>

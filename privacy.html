@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SYNAPSE</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f9f9f9; --surface: #ffffff; --ink: #1a1b1f; --muted: #5a5d66; --accent: #7c6200; --border: #e3dfd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111315; --surface: #181a1f; --ink: #f3f1ea; --muted: #a6a9b2; --accent: #d4af37; --border: #2c2f36; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+    nav { font-size: 13px; margin-bottom: 24px; }
+    nav a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    a { color: var(--accent); }
+    footer { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./support.html">Support</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./data-deletion.html">Data Deletion</a>
+    </nav>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      App: SYNAPSE (<code>com.synapse.app</code>) · Operator: Firas Mahfoudh<br>
+      Effective Date: 2027-01-25 · Contact: <a href="mailto:firasmahfoudh600@gmail.com">firasmahfoudh600@gmail.com</a><br>
+      Support URL: <a href="https://firas600.github.io/synapse-legal/support.html">https://firas600.github.io/synapse-legal/support.html</a>
+    </p>
+
+    <h2>1. Summary</h2>
+    <p>SYNAPSE is an offline-first language-learning app. Your study progress, vocabulary schedules, journal entries, and exam records are stored <strong>on your device</strong>. We do not bundle advertising SDKs, third-party analytics trackers, or cloud AI inference.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <ul>
+      <li><strong>Study &amp; FSRS scheduling data (<code>expo-sqlite</code>):</strong> Card due dates, review counts, lapses, stability, and difficulty partitioned by target language (<code>ko</code>, <code>de</code>, <code>ja</code>, <code>zh</code>).</li>
+      <li><strong>Preferences &amp; content (<code>AsyncStorage</code>):</strong> Target language, native reference preference, study pace, study mode, theme preference, active local AI model mapping, journal entries, and Guardian exam results.</li>
+      <li><strong>Local device-account credential (<code>expo-secure-store</code>):</strong> Salted passphrase hash and device-account metadata under the local-first auth path (ADR-014). Your raw passphrase is never stored.</li>
+      <li><strong>Local diagnostic telemetry buffer (<code>AsyncStorage</code>):</strong> Event metadata such as entry lengths and scores only — never raw journal text or raw voice transcripts (<code>__DEV__</code>-only manual share).</li>
+      <li><strong>Optional encrypted local backups (ADR-018):</strong> Only when you explicitly export via <strong>Profile → Encrypted Backup &amp; Restore</strong>, your device creates a passphrase-encrypted backup (<code>pbkdf2-hmac-sha256</code> key derivation + <code>hmac-sha256-ctr-v1</code> Encrypt-then-MAC) and passes it to the OS share sheet. Backups are never uploaded to our servers.</li>
+      <li><strong>Storage-at-rest clarification:</strong> <code>expo-sqlite</code> (<code>synapse-fsrs.db</code>) and <code>AsyncStorage</code> rely on your device OS’s built-in disk encryption rather than separate app-layer encryption. Only manual backups created under ADR-018 are app-layer encrypted with your backup passphrase.</li>
+    </ul>
+
+    <h2>3. Permissions &amp; Audio Processing</h2>
+    <ul>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code> / <code>NSMicrophoneUsageDescription</code>):</strong> Used only when you tap to record a speaking attempt in the foreground and an on-device speech-recognition model (<code>whisper.rn</code> / <code>whisper.cpp</code>) is installed. Audio is processed locally on the phone and is <strong>never uploaded</strong> to our servers or third-party AI APIs. Background audio playback and recording are disabled in the app manifest.</li>
+      <li><strong>Biometrics (<code>USE_BIOMETRIC</code> / <code>NSFaceIDUsageDescription</code>):</strong> Used only to unlock your local device account and confirm enrollment via the OS prompt. Biometric templates never leave your device OS.</li>
+      <li><strong>Audio &amp; Storage Permissions (<code>MODIFY_AUDIO_SETTINGS</code>; Android API &le; 32 <code>READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>):</strong> Used only for local audio-session routing and file access via Expo (<code>expo-audio</code>, <code>expo-file-system</code>).</li>
+      <li><strong>Network (<code>INTERNET</code>):</strong> Used only when you explicitly tap to download an optional speech-recognition model (§4) — no automatic background sync, analytics, or crash telemetry is sent.</li>
+    </ul>
+
+    <h2>4. Optional On-Device Model Downloads</h2>
+    <p>If you explicitly tap to download an optional speech-recognition model file (~78 MB <code>tiny</code>, ~148 MB / ~141 MiB <code>base</code> default, or ~488 MB <code>small</code> — never downloaded automatically), your device downloads that model file directly from Hugging Face (<code>huggingface.co/ggerganov/whisper.cpp</code>). Your IP address and standard HTTP request metadata may be logged by that host under its privacy policy; no microphone recording or study history is sent during that download. Header check performed 2026-12-28 on <code>ggml-base.bin</code>: <code>302</code> to <code>us.aws.cdn.hf.co</code>, <code>200</code>, <code>147,951,465</code> bytes, no <code>Set-Cookie</code> headers on either hop.</p>
+
+    <h2>5. Optional Future Cloud Sign-In (Disabled by Default)</h2>
+    <p>If a future release enables Google Sign-In or a backend sync vendor, this policy will be updated before release to disclose the exact provider, retention period, regions, and server-side deletion endpoint.</p>
+
+    <h2>6. Deleting Your Data</h2>
+    <p>You can erase all local progress at any time via <strong>Forgot passphrase? / Reset device account</strong> on the lock screen, or by uninstalling the app / clearing app storage in OS settings. See <a href="https://firas600.github.io/synapse-legal/data-deletion.html">https://firas600.github.io/synapse-legal/data-deletion.html</a> for details.</p>
+
+    <h2>7. Children’s Privacy</h2>
+    <p>SYNAPSE is intended for general audiences aged <strong>13+</strong> and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+    <footer>
+      Effective Date: 2027-01-25 · Material updates will be communicated via in-app notice and an updated policy date. No cookies, scripts, analytics, or external fonts are used on this page.
+    </footer>
+  </main>
+</body>
+</html>

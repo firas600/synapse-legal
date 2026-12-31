@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYNAPSE — Offline-First Language Terminal</title>
+  <meta name="description" content="Official support and legal information for SYNAPSE (com.synapse.app), an offline-first language-learning app.">
+  <style>
+    :root { color-scheme: light dark; --bg: #f9f9f9; --surface: #ffffff; --ink: #1a1b1f; --muted: #5a5d66; --accent: #7c6200; --border: #e3dfd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111315; --surface: #181a1f; --ink: #f3f1ea; --muted: #a6a9b2; --accent: #d4af37; --border: #2c2f36; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; line-height: 1.2; margin: 0 0 12px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+    a.card { display: block; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: inherit; text-decoration: none; }
+    a.card:hover, a.card:focus { border-color: var(--accent); }
+    a.card strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    a.card span { color: var(--muted); font-size: 13px; }
+    footer { border-top: 1px solid var(--border); padding-top: 18px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">com.synapse.app · v0.9.0</p>
+    <h1>SYNAPSE: Language Terminal</h1>
+    <p class="lead">
+      Offline-first, production-gated spaced repetition for Korean, German, Japanese, and Simplified Mandarin.
+      No ads, no third-party trackers, and no cloud AI inference.
+    </p>
+    <div class="grid">
+      <a class="card" href="./support.html">
+        <strong>Support &amp; FAQ</strong>
+        <span>Contact email and common offline, backup, and speech questions.</span>
+      </a>
+      <a class="card" href="./privacy.html">
+        <strong>Privacy Policy</strong>
+        <span>What stays on your device, permissions, and optional model downloads.</span>
+      </a>
+      <a class="card" href="./terms.html">
+        <strong>Terms of Service</strong>
+        <span>App scope, internal checkpoint disclosure, and governing law.</span>
+      </a>
+      <a class="card" href="./data-deletion.html">
+        <strong>Data Deletion</strong>
+        <span>How to erase all local data immediately or manage manual backups.</span>
+      </a>
+    </div>
+    <footer>
+      Operator: Firas Mahfoudh · Contact: <a href="mailto:firasmahfoudh600@gmail.com">firasmahfoudh600@gmail.com</a> · Effective Date: 2027-01-25.<br>
+      This static site sets no cookies and runs no scripts, analytics, or external fonts.
+    </footer>
+  </main>
+</body>
+</html>
